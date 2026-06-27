@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { useState, useEffect } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import ParticleBackground from "@/components/ParticleBackground";
@@ -147,6 +148,7 @@ function App() {
   return (
     <WouterRouter base={import.meta.env.BASE_URL?.replace(/\/$/, "") || ""}>
       <Router />
+      <Analytics />
     </WouterRouter>
   );
 }
