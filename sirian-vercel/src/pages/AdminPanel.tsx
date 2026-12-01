@@ -124,7 +124,7 @@ function UploadField({
         {currentUrl && accept.includes("image") ? (
           <img
             src={currentUrl}
-            className="w-12 h-12 rounded-lg object-cover flex-shrink-0"
+            className="w-12 h-12 rounded-lg object-cover object-[50%_20%] flex-shrink-0"
             style={{ border: "1px solid rgba(249,115,22,0.2)" }}
             onError={(e) => {
               (e.target as HTMLImageElement).style.display = "none";
@@ -308,7 +308,7 @@ function ProfileTab({ content, onRefresh }: { content: ContentMap; onRefresh: ()
           <div className="mt-4 flex items-center gap-3">
             <img
               src={profileUrl}
-              className="w-20 h-20 rounded-full object-cover"
+              className="w-20 h-20 rounded-full object-cover object-[50%_20%]"
               style={{ border: "2px solid rgba(249,115,22,0.4)" }}
             />
             <div>
