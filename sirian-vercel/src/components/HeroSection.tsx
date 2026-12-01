@@ -138,7 +138,7 @@ export default function HeroSection({ lang, onNav }: HeroSectionProps) {
         >
           {/* Outer glow ring */}
           <div
-            className="absolute rounded-full"
+            className="absolute rounded-full pointer-events-none"
             style={{
               width: 480,
               height: 480,
@@ -147,7 +147,7 @@ export default function HeroSection({ lang, onNav }: HeroSectionProps) {
             }}
           />
 
-          <div className="relative flex items-center justify-center" style={{ width: 420, height: 420 }}>
+          <div className="relative flex items-center justify-center w-[320px] h-[320px] sm:w-[420px] sm:h-[420px]">
             {/* الخلفية الملونة للـ Blob */}
             <svg viewBox="0 0 300 300" className="absolute inset-0 w-full h-full scale-110">
               <defs>
@@ -163,32 +163,17 @@ export default function HeroSection({ lang, onNav }: HeroSectionProps) {
               />
             </svg>
 
-            {/* الإطار الحاوي للصورة - تم تحسين الـ clipPath ليتوسط تماماً */}
-            <div
-              className="relative z-10 overflow-hidden"
-              style={{
-                width: 380,
-                height: 380,
-                // استخدام الـ path بنسبة مئوية أو إحداثيات مدروسة ليتوسط الصورة
-                clipPath: "path('M190,38 C253,25 342,76 354,152 C367,228 316,316 240,342 C164,367 76,329 50,253 C25,177 63,88 126,57 C152,45 164,40 190,38 Z')",
-              }}
-            >
+            {/* الإطار الحاوي للصورة - يتوسط تلقائياً بدون تمدد أو تكبير مفرط */}
+            <div className="relative z-10 w-[88%] h-[88%] rounded-full overflow-hidden flex items-center justify-center">
               {profileImg ? (
                 <img
-  src={profileImg}
-  alt={name}
-  className="w-full h-full object-cover"
-  style={{ 
-    // center 10% للكمبيوتر و center 5% للهاتف لضمان عدم ضياع ملامح الوجه
-    objectPosition: "center 10%",
-    transform: "scale(1.35)",
-    width: "100%",
-    height: "100%"
-  }}
-/> 
+                  src={profileImg}
+                  alt={name}
+                  className="w-full h-full object-cover object-top"
+                />
               ) : (
                 <div className="w-full h-full flex items-center justify-center bg-zinc-900">
-                   <span className="text-orange-500">No Image</span>
+                  <span className="text-orange-500">No Image</span>
                 </div>
               )}
             </div>
@@ -219,11 +204,11 @@ export default function HeroSection({ lang, onNav }: HeroSectionProps) {
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
       >
         <div className="w-5 h-8 rounded-full border-2 flex items-start justify-center pt-1" style={{ borderColor: "rgba(249,115,22,0.4)" }}>
-          <motion.div 
-            animate={{ y: [0, 10, 0] }} 
+          <motion.div
+            animate={{ y: [0, 10, 0] }}
             transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-1 h-2 rounded-full" 
-            style={{ background: "#f97316" }} 
+            className="w-1 h-2 rounded-full"
+            style={{ background: "#f97316" }}
           />
         </div>
       </motion.div>
